@@ -25,6 +25,10 @@ function App() {
     setCuotas('')
   }
 
+  function borrar(indice) {
+    setConsumos(consumos.filter((c, i) => i !== indice))
+  }
+
   return (
     <div>
       <h1>Control de Tarjetas</h1>
@@ -39,7 +43,7 @@ function App() {
 
       <ul>
         {consumos.map((c, i) => (
-          <li key={i}>{c.producto} - {c.tarjeta} - ${c.total} en {c.cuotas} cuotas de ${(c.total / c.cuotas).toFixed(2)}</li>
+          <li key={i}>{c.producto} - {c.tarjeta} - ${c.total} en {c.cuotas} cuotas de ${(c.total / c.cuotas).toFixed(2)} <button onClick={() => borrar(i)}>Borrar</button></li>
         ))}
       </ul>
     </div>
