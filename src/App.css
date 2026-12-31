@@ -4,7 +4,6 @@
 
 body {
   font-family: Arial, sans-serif;
-  margin: 0;
   background: #f4f4f5;
   color: #18181b;
 }
@@ -20,51 +19,149 @@ h1 {
   text-align: center;
 }
 
-form {
+h2 {
+  font-size: 18px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Formulario y filtros */
+.panel {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   background: white;
   padding: 16px;
+  margin-bottom: 16px;
   border-radius: 12px;
 }
 
-input, button {
-  padding: 12px;
+.panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: #52525b;
+}
+
+.panel input, .panel select {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 12px;
+  font: inherit;
   font-size: 16px;
+  color: #18181b;
+  background: white;
+  border: 1px solid #d4d4d8;
   border-radius: 8px;
 }
 
-input {
-  border: 1px solid #d4d4d8;
-  width: 100%;
+.fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
 }
 
-form button {
+/* Botones */
+button {
+  padding: 12px;
+  font: inherit;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.principal {
   background: #2563eb;
   color: white;
-  border: none;
-  font-weight: bold;
 }
 
+.secundario {
+  background: #e4e4e7;
+  color: #18181b;
+}
+
+.peligro {
+  background: #dc2626;
+  color: white;
+}
+
+/* Lista de consumos */
 ul {
   list-style: none;
+  margin: 0;
   padding: 0;
 }
 
-li {
+.consumo {
   background: white;
-  padding: 14px;
-  margin-bottom: 10px;
+  padding: 16px;
+  margin-bottom: 12px;
   border-radius: 12px;
-  line-height: 1.5;
 }
 
-li button {
-  background: #dc2626;
-  color: white;
-  border: none;
-  padding: 6px 10px;
+.consumo p {
+  margin: 8px 0;
+}
+
+.consumo.terminado {
+  background: #f0fdf4;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.detalle, .vacio {
+  color: #52525b;
+}
+
+.vacio {
+  text-align: center;
+}
+
+.consumo .listo {
+  color: #15803d;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.cuotas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0 12px;
+}
+
+.cuota {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.cuota input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.cuota.pagada span {
+  color: #71717a;
+  text-decoration: line-through;
+}
+
+.acciones {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.acciones button {
+  padding: 10px 14px;
   font-size: 14px;
-  margin-left: 8px;
 }
