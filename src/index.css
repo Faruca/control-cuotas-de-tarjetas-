@@ -1,7 +1,41 @@
+/* Colores de cada tema. Para cambiar el estilo, alcanza con tocar estos valores. */
 :root {
   color-scheme: light;
+  --cabecera: #00463c;
+  --fondo: #f3f5f2;
+  --superficie: #ffffff;
+  --texto: #10201c;
+  --suave: #566660;
+  --borde: #d5dcd7;
+  --boton: #e6ebe7;
+  --acento: #006b5b;
+  --sobre-acento: #ffffff;
+  --pagada: #ddf0e6;
+  --peligro: #b3261e;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --cabecera: #04231e;
+  --fondo: #0c1412;
+  --superficie: #16211e;
+  --texto: #e8f0ec;
+  --suave: #9db0a8;
+  --borde: #2e3d38;
+  --boton: #25342f;
+  --acento: #5fd6b8;
+  --sobre-acento: #04231e;
+  --pagada: #17382f;
+  --peligro: #ff9a8f;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }

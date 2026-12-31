@@ -37,10 +37,18 @@ export function montosDeCuotas({ total, cuotas }) {
   )
 }
 
+// Lo que falta pagar de un consumo
+export function deudaDe(consumo) {
+  return montosDeCuotas(consumo).reduce(
+    (suma, monto, i) => consumo.pagadas.includes(i + 1) ? suma : suma + monto, 0
+  )
+}
+
 export function formatoPlata(monto) {
   return '$' + monto.toLocaleString(undefined, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
+    useGrouping: 'always',
   })
 }
 

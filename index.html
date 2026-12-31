@@ -3,8 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="apple-touch-icon" href="/icono-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#00463c" />
+    <meta name="apple-mobile-web-app-title" content="Tarjetas" />
     <title>Control de Tarjetas</title>
+    <script>
+      // Se elige el tema antes de dibujar para que no parpadee: el que guardó
+      // el usuario o, si nunca eligió, el del teléfono.
+      document.documentElement.dataset.theme =
+        localStorage.getItem('tema') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    </script>
   </head>
   <body>
     <div id="root"></div>

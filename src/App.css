@@ -1,167 +1,284 @@
-* {
-  box-sizing: border-box;
+h1, h2, p {
+  margin: 0;
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background: #f4f4f5;
-  color: #18181b;
-}
-
-#root {
-  max-width: 600px;
+.contenido {
+  max-width: 1000px;
   margin: 0 auto;
-  padding: 16px;
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+
+/* Cabecera */
+header {
+  background: var(--cabecera);
+  color: #e3f2ec;
+  padding: calc(16px + env(safe-area-inset-top)) 0 28px;
+}
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
 }
 
 h1 {
-  font-size: 28px;
-  text-align: center;
-}
-
-h2 {
   font-size: 18px;
-  margin: 0;
+}
+
+.deuda {
+  font-size: clamp(36px, 11vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: white;
   overflow-wrap: anywhere;
-}
-
-/* Formulario y filtros */
-.panel {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  background: white;
-  padding: 16px;
-  margin-bottom: 16px;
-  border-radius: 12px;
-}
-
-.panel label {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 14px;
-  color: #52525b;
-}
-
-.panel input, .panel select {
-  width: 100%;
-  min-width: 0;
-  height: 46px;
-  padding: 0 12px;
-  font: inherit;
-  font-size: 16px;
-  color: #18181b;
-  background: white;
-  border: 1px solid #d4d4d8;
-  border-radius: 8px;
-}
-
-.fila {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 10px;
 }
 
 /* Botones */
 button {
-  padding: 12px;
+  min-height: 44px;
+  padding: 0 16px;
   font: inherit;
-  font-weight: bold;
+  font-weight: 600;
+  color: var(--texto);
+  background: var(--boton);
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   cursor: pointer;
 }
 
 .principal {
-  background: #2563eb;
-  color: white;
-}
-
-.secundario {
-  background: #e4e4e7;
-  color: #18181b;
+  background: var(--acento);
+  color: var(--sobre-acento);
 }
 
 .peligro {
-  background: #dc2626;
+  background: none;
+  color: var(--peligro);
+}
+
+.tema {
+  flex-shrink: 0;
+  font-size: 14px;
   color: white;
+  background: rgb(255 255 255 / 14%);
+}
+
+.agregar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(100% - 32px, 360px);
+  min-height: 54px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 25%);
+}
+
+:focus-visible, .cuota:has(:focus-visible) {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+header :focus-visible {
+  outline-color: white;
+}
+
+/* Campos del formulario y de los filtros */
+.campos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px 12px;
+}
+
+.ancho {
+  grid-column: 1 / -1;
+}
+
+.campos label {
+  font-size: 14px;
+  color: var(--suave);
+}
+
+.campos input, .campos select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  margin-top: 4px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--texto);
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+
+.campos input[type='date'] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.filtros {
+  margin: 16px 0;
+  background: var(--superficie);
+  border-radius: 16px;
+}
+
+.filtros summary {
+  padding: 12px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filtros .campos {
+  padding: 4px 16px 16px;
+}
+
+/* Ventana para agregar y editar: en el celular sube desde abajo */
+dialog {
+  width: min(100%, 480px);
+  max-width: none;
+  max-height: 92dvh;
+  margin: auto auto 0;
+  padding: 24px 16px calc(20px + env(safe-area-inset-bottom));
+  color: var(--texto);
+  background: var(--superficie);
+  border: none;
+  border-radius: 24px 24px 0 0;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+@media (min-width: 600px) {
+  dialog {
+    margin: auto;
+    padding: 24px;
+    border-radius: 24px;
+  }
 }
 
 /* Lista de consumos */
 ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  align-items: start;
+  gap: 16px;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 0 calc(96px + env(safe-area-inset-bottom)); /* lugar para el botón fijo */
 }
 
 .consumo {
-  background: white;
-  padding: 16px;
-  margin-bottom: 12px;
-  border-radius: 12px;
-}
-
-.consumo p {
-  margin: 8px 0;
-}
-
-.consumo.terminado {
-  background: #f0fdf4;
+  padding: 18px 16px 10px;
+  background: var(--superficie);
+  border-radius: 20px;
 }
 
 .encabezado {
   display: flex;
   justify-content: space-between;
   gap: 12px;
+  font-size: 18px;
+}
+
+h2 {
+  min-width: 0;
+  font-size: 20px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .detalle, .vacio {
-  color: #52525b;
+  color: var(--suave);
 }
 
 .vacio {
+  padding: 40px 16px;
   text-align: center;
 }
 
-.consumo .listo {
-  color: #15803d;
+.progreso {
+  height: 8px;
+  margin: 14px 0 10px;
+  overflow: hidden;
+  background: var(--boton);
+  border-radius: 4px;
+}
+
+.progreso div {
+  height: 100%;
+  background: var(--acento);
+  transition: width 0.25s;
+}
+
+.listo {
   font-size: 18px;
-  font-weight: bold;
+  font-weight: 700;
+  color: var(--acento);
 }
 
 .cuotas {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 0 12px;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+  margin: 14px 0 8px;
 }
 
 .cuota {
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 0;
+  flex-direction: column;
+  padding: 8px 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
   cursor: pointer;
 }
 
+/* La casilla sigue existiendo para el teclado y los lectores de pantalla */
 .cuota input {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 
-.cuota.pagada span {
-  color: #71717a;
+.cuota span:last-child {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cuota.pagada {
+  color: var(--suave);
+  background: var(--pagada);
+  border-color: transparent;
   text-decoration: line-through;
 }
 
 .acciones {
   display: flex;
+  justify-content: flex-end;
   gap: 8px;
   margin-top: 12px;
 }
 
 .acciones button {
-  padding: 10px 14px;
-  font-size: 14px;
+  font-size: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progreso div {
+    transition: none;
+  }
 }
